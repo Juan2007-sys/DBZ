@@ -1,0 +1,216 @@
+/* Estilos mejorados para la tarjeta de detalle */
+.container-detalle {
+	background: rgba(255,243,224,0.97);
+	border-radius: 32px;
+	box-shadow: 0 8px 32px rgba(25,118,210,0.18), 0 0 0 12px rgba(255,152,0,0.10);
+	padding: 2.5rem 2rem;
+	margin: 3rem auto 2rem auto;
+	max-width: 480px;
+	width: 100%;
+	text-align: center;
+	position: relative;
+	animation: cardPop 0.7s cubic-bezier(.68,-0.55,.27,1.55);
+	z-index: 2;
+}
+
+@keyframes cardPop {
+	0% { transform: scale(0.7); opacity: 0; }
+	80% { transform: scale(1.08); opacity: 1; }
+	100% { transform: scale(1); }
+}
+
+#detalle img {
+	box-shadow: 0 0 0 8px rgba(25,118,210,0.10);
+	border-radius: 24px;
+	border: 5px solid #ff9800;
+	margin-bottom: 1.2rem;
+	background: radial-gradient(circle, #fff 60%, #ff9800 100%);
+	max-width: 100%;
+	height: auto;
+}
+
+#detalle h1 {
+	font-size: 2.2rem;
+	margin-bottom: 1rem;
+	color: #ff9800;
+	text-shadow: 2px 2px 0 #1976d2, 0 0 8px #fff3e0;
+}
+
+#detalle p {
+	font-size: 1.15rem;
+	margin-bottom: 1rem;
+	color: #333;
+	line-height: 1.6;
+}
+
+.btn-volver, #btn-siguiente {
+	display: inline-block;
+	background: linear-gradient(90deg, #1976d2 60%, #ff9800 100%);
+	color: #fff;
+	padding: 0.7rem 1.6rem;
+	border-radius: 18px;
+	text-decoration: none;
+	font-weight: bold;
+	box-shadow: 0 2px 12px rgba(255, 152, 0, 0.22);
+	transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+	font-size: 1.1rem;
+	border: 2px solid #ff9800;
+	margin-top: 2rem;
+	margin-bottom: 1.5rem;
+	cursor: pointer;
+}
+.btn-volver:hover, #btn-siguiente:hover {
+	background: linear-gradient(90deg, #ff9800 60%, #1976d2 100%);
+	color: #1976d2;
+	box-shadow: 0 4px 20px rgba(25, 118, 210, 0.25);
+}
+
+@media (max-width: 600px) {
+	.container-detalle {
+		padding: 1.2rem 0.5rem;
+		margin-top: 1.2rem;
+	}
+	#detalle img {
+		max-width: 90vw;
+	}
+}
+
+
+/* Fondo con esferas del dragón y degradado Dragon Ball */
+body {
+	background: linear-gradient(135deg, #ff9800 0%, #1976d2 100%);
+	font-family: 'Segoe UI', 'Arial', sans-serif;
+	margin: 0;
+	min-height: 100vh;
+	position: relative;
+	overflow-x: hidden;
+}
+
+body::before {
+	content: '';
+	position: fixed;
+	top: 0; left: 0; right: 0; bottom: 0;
+	z-index: 0;
+	background-image:
+		url('https://upload.wikimedia.org/wikipedia/commons/6/6b/Dragon_Ball_icon.png'),
+		url('https://upload.wikimedia.org/wikipedia/commons/6/6b/Dragon_Ball_icon.png'),
+		url('https://upload.wikimedia.org/wikipedia/commons/6/6b/Dragon_Ball_icon.png');
+	background-size: 80px, 60px, 100px;
+	background-repeat: no-repeat;
+	background-position: 5% 10%, 90% 80%, 50% 50%;
+	opacity: 0.08;
+}
+
+
+/* Grid principal */
+#grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+	gap: 2.5rem;
+	padding: 2.5rem;
+	z-index: 1;
+}
+
+
+/* Tarjetas de planetas con efecto Dragon Ball */
+.card {
+	background: linear-gradient(120deg, #fff3e0 70%, #ffe0b2 100%);
+	border: 4px solid #ff9800;
+	border-radius: 30px;
+	box-shadow: 0 6px 24px rgba(25, 118, 210, 0.25), 0 0 0 8px rgba(255,152,0,0.08);
+	padding: 2rem 1.5rem 1.5rem 1.5rem;
+	text-align: center;
+	transition: transform 0.25s, box-shadow 0.25s;
+	position: relative;
+	z-index: 2;
+	animation: cardPop 0.7s cubic-bezier(.68,-0.55,.27,1.55);
+}
+
+@keyframes cardPop {
+	0% { transform: scale(0.7); opacity: 0; }
+	80% { transform: scale(1.08); opacity: 1; }
+	100% { transform: scale(1); }
+}
+
+.card:hover {
+	transform: scale(1.07) rotate(-2deg);
+	box-shadow: 0 12px 40px rgba(25, 118, 210, 0.35), 0 0 0 12px rgba(255,152,0,0.12);
+}
+
+
+.card img {
+	width: 130px;
+	height: 130px;
+	object-fit: cover;
+	border-radius: 50%;
+	border: 5px solid #1976d2;
+	background: radial-gradient(circle, #fff 60%, #ff9800 100%);
+	margin-bottom: 1.2rem;
+	cursor: pointer;
+	box-shadow: 0 0 0 8px rgba(25,118,210,0.08);
+	transition: border 0.2s, box-shadow 0.2s;
+}
+.card img:hover {
+	border-color: #ff9800;
+	box-shadow: 0 0 0 12px rgba(255,152,0,0.18);
+}
+
+
+.card h2 {
+	color: #ff9800;
+	font-size: 1.7rem;
+	margin: 0.5rem 0 1rem 0;
+	font-family: 'Impact', 'Arial Black', 'Comic Sans MS', sans-serif;
+	letter-spacing: 2.5px;
+	text-shadow: 2px 2px 0 #1976d2, 0 0 8px #fff3e0;
+}
+
+
+.card a {
+	display: inline-block;
+	background: linear-gradient(90deg, #1976d2 60%, #ff9800 100%);
+	color: #fff;
+	padding: 0.6rem 1.4rem;
+	border-radius: 16px;
+	text-decoration: none;
+	font-weight: bold;
+	box-shadow: 0 2px 12px rgba(255, 152, 0, 0.22);
+	transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+	font-size: 1.08rem;
+	border: 2px solid #ff9800;
+}
+.card a:hover {
+	background: linear-gradient(90deg, #ff9800 60%, #1976d2 100%);
+	color: #1976d2;
+	box-shadow: 0 4px 20px rgba(25, 118, 210, 0.25);
+}
+
+/* Títulos principales estilo Dragon Ball */
+h1, h2, h3 {
+	font-family: 'Impact', 'Arial Black', 'Comic Sans MS', sans-serif;
+	color: #ff9800;
+	text-shadow: 2px 2px 0 #1976d2, 0 0 8px #fff3e0;
+}
+
+/* Descripciones y textos */
+p {
+	font-size: 1.08rem;
+	color: #333;
+	line-height: 1.6;
+}
+
+/* Responsive para móviles */
+@media (max-width: 600px) {
+	#grid {
+		grid-template-columns: 1fr;
+		gap: 1.2rem;
+		padding: 1rem;
+	}
+	.card {
+		padding: 1.2rem 0.5rem;
+	}
+	.card img {
+		width: 90px;
+		height: 90px;
+	}
+}
